@@ -1,80 +1,99 @@
-# Wobb Frontend Assignment
+# 🚀 VibeCoder - Premium Influencer Search Dashboard
 
-A starter influencer search application built with **React**, **TypeScript**, **Vite**, and **Tailwind CSS**. This project is intentionally left in a rough-but-working state for candidates to improve.
+A state-of-the-art React, TypeScript, Vite, and Tailwind CSS influencer search application for marketing campaigns. Designed to help brand managers discover, filter, and shortlist creators across Instagram, YouTube, and TikTok into custom campaigns with real-time analytics.
 
-## Getting Started
+---
 
+## ✨ Features & Enhancements
+
+### 1. 🛠️ Critical Bug Fixes
+* **Missing Profiles Fallback Loader:** Previously, clicking 24 out of the 30 influencers in the search list returned a "Profile not found" error because they lacked a matching detailed JSON file. We implemented a fallback parser that extracts summary metrics from the search indices and dynamically constructs a detailed profile page. Every creator is now browseable!
+* **Case-Insensitive Fuzzy Search:** Enhanced the search bar to handle case differences, trailing whitespace, and special characters smoothly.
+* **Unified Platform Filters:** Cleaned up data helpers to load data from Instagram, YouTube, and TikTok search lists, deduping combined creators on the `All` tab by normalized username.
+* **ESLint & TypeScript Integrity:** Fixed all code issues, strict type violations, namespace conflicts, and type warnings. The project builds warning-free (`npm run build` and `npm run lint` exit with `0`).
+
+### 2. 💼 Advanced Campaign Lists (Zustand)
+* **Multiple Custom Campaigns:** Replaced the basic selection list with support for multiple user-created lists (e.g., "Gaming Campaign", "Fashion Launch"). Users can create, delete, and rename custom lists.
+* **Split Campaign Selector Button:** Creator cards and details views feature a split action button. Clicking the main button toggles selection in the active campaign, while the arrow trigger reveals a campaign checklist dropdown and a fast list-creation input.
+* **LocalStorage Sync:** All campaigns, shortlisted creators, active selections, and dark/light themes are fully persistent across page refreshes.
+
+### 3. 📊 Real-time Campaign Analytics
+* **Reach & Engagement Summary:** The expanded bottom manager displays aggregated campaign reach (total followers sum) and average engagement rate across all creators selected in the campaign.
+* **CSV Campaign Exporter:** Includes a download button to instantly export the current shortlist as a formatted `.csv` file (with columns: Username, Full Name, Platform, Reach/Followers, Engagement Rate, URL) for spreadsheet integrations.
+
+### 4. 🎨 Premium UI/UX Redesign
+* **Modern Typography:** Styled with Outfit and Plus Jakarta Sans fonts.
+* **Glassmorphic Tokens:** Designed responsive glass panels (`glass-panel`) and interactive hover-glowing card meshes (`glass-card`).
+* **Branded Visual Themes:** Platform tags, borders, and hover shadows glow with brand-specific colors (Instagram pink/orange gradient, YouTube red, TikTok teal/slate).
+* **Collapsible Bottom Dock:** Relocated the Selected Profiles Bar into a floating bottom manager docked at the bottom of the page. It can collapse to a small indicator pill or expand to reveal analytics and creator chips.
+* **Dashboard Media Kits:** Profile detail pages render as professional media kits with platform-branded banners, analytics grids, and external platform redirect buttons.
+
+---
+
+## 🛠️ Tech Stack
+
+* **Core:** React 19, TypeScript, Vite, Tailwind CSS (v4)
+* **State Management:** Zustand with Persist Middleware
+* **Icons:** Lucide React
+
+---
+
+## 🚀 Getting Started
+
+### 1. Clone & Install
 ```bash
+# Clone the repository
+git clone https://github.com/Wobb-ai/vibe-coder-assignment.git
+cd vibe-coder-assignment
+
+# Install dependencies
 npm install
-npm run dev
 ```
 
-Open [http://localhost:5173](http://localhost:5173) to view the app.
+### 2. Run Locally
+```bash
+# Start Vite development server
+npm run dev
+```
+Open `http://localhost:5173` (or the fallback port shown in the console) to view the application.
 
-## What's Included
+### 3. Essential Commands
+| Command | Action |
+| --- | --- |
+| `npm run dev` | Starts Vite local development server |
+| `npm run build` | Validates TypeScript and builds the production bundle in `dist/` |
+| `npm run lint` | Runs ESLint analysis check |
+| `npm run preview` | Previews the built production site locally |
 
-- **Search / Dashboard** — filter influencers by platform (Instagram, YouTube, TikTok) and search by username or full name
-- **Profile Details** — click a profile to view extended data loaded from individual JSON files
-- **Routing** — `react-router-dom` with `/` (search) and `/profile/:username` (details)
+---
 
-Sample data lives in:
+## 🌐 Deploying to Vercel
 
-- `src/assets/data/search/` — platform search results (10 profiles each)
-- `src/assets/data/profiles/` — detailed profile JSON per username
+You can deploy this project to Vercel in just a few minutes using either of these two methods:
 
-## How to Submit
+### Method A: Deploy via GitHub (Recommended)
+1. Commit and push your changes to your GitHub repository:
+   ```bash
+   git add .
+   git commit -m "feat: complete UI/UX redesign and advanced campaign manager"
+   git push origin development
+   ```
+2. Log in to [Vercel](https://vercel.com).
+3. Click **Add New** -> **Project**.
+4. Import your GitHub repository.
+5. Vercel will automatically detect **Vite** as the framework. Keep the default settings:
+   * **Build Command:** `npm run build` (runs `tsc -b && vite build`)
+   * **Output Directory:** `dist`
+6. Click **Deploy**. Vercel will build and provide a live production URL!
 
-1. **Download or clone** this starter project to your machine.
-2. **Create a new repository** on your own GitHub account. Do not fork the original assignment repo — push your work to a repo you own.
-3. Complete the tasks below and push your changes to that repository.
-4. **Share the public GitHub repository URL** with us as your submission.
-
-### Deadline (strict)
-
-- **Due:** **2 July 2026, 2:00 PM IST** (Indian Standard Time, UTC+5:30)
-- **Any git commits made after this deadline will disqualify your submission.** We will only consider the repository state as of the deadline; late commits will not be reviewed.
-- Make sure your final work is pushed **before** the cutoff.
-
-## AI Usage
-
-You may use any AI tools (Cursor, ChatGPT, Claude, GitHub Copilot, etc.). We are evaluating your final solution and engineering decisions.
-
-## Your Tasks
-
-Complete the following as part of your submission:
-
-1. **Find and fix all bugs and quality issues** — the codebase contains intentional bugs and quality issues. Identify and resolve them.
-
-2. **Completely redesign the UI/UX** — replace the basic layout with a polished, modern interface. Focus on usability, visual hierarchy, and delight.
-
-3. **Replace React Context with Zustand** — when you implement state management for the selected list, use [Zustand](https://github.com/pmndrs/zustand) instead of React Context.
-
-4. **Implement "Select profile & Add to List"** — the disabled "Add to List" button is a stub. Build the full feature:
-   - Select / add profiles to a persistent list
-   - View and manage the selected list
-   - Handle duplicates appropriately
-
-5. **Improve code quality and project structure** — refactor as needed, add proper types, and follow React best practices.
-
-6. **Optimize performance** — apply sensible optimizations where appropriate.
-
-7. **Use any libraries you need** — you are not limited to the current stack. Choose tools that help you deliver a great result (UI kits, state managers, testing libraries, etc.).
-
-## Scripts
-
-| Command        | Description              |
-| -------------- | ------------------------ |
-| `npm run dev`  | Start development server |
-| `npm run build`| Production build         |
-| `npm run lint` | Run ESLint               |
-
-## Submission Notes
-
-- Document any assumptions or trade-offs in your README
-- Ensure `npm run build` passes before submitting
-- Focus on demonstrating your judgment — not every possible feature needs to be built, but the core assignment items should be addressed thoughtfully
-- Double-check that your repo is public (or that we have access) and that the link is included in your submission
-- Please make meaningful commits throughout your work. We may review your commit history.
-- **Bonus:** Deploying the app (e.g. Vercel, Netlify, GitHub Pages) is optional but will be considered a plus — include the live URL in your submission if you do
-
-Good luck!
+### Method B: Deploy via Vercel CLI
+If you have the Vercel CLI installed and configured locally:
+1. Initialize the deployment in the root directory:
+   ```bash
+   npx vercel
+   ```
+2. Link to your project and confirm default settings.
+3. For production deployment:
+   ```bash
+   npx vercel --prod
+   ```

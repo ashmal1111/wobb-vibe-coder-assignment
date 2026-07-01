@@ -1,5 +1,7 @@
 # 🚀 VibeCoder - Premium Influencer Search Dashboard
 
+**Live Demo:** [wobb-vibe-coder-assignment-84f9.vercel.app](https://wobb-vibe-coder-assignment-84f9.vercel.app/)
+
 A state-of-the-art React, TypeScript, Vite, and Tailwind CSS influencer search application for marketing campaigns. Designed to help brand managers discover, filter, and shortlist creators across Instagram, YouTube, and TikTok into custom campaigns with real-time analytics.
 
 ---
